@@ -1,0 +1,3677 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Banda Devorada por el Cerro Kallami — Ingeniería de Sistemas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --stone-950:#221530;
+    --stone-900:#2D1E3E;
+    --stone-800:#3B2A52;
+    --paper:#F4EEFA;
+    --paper-2:#E9DFF3;
+    --gold:#8B5FBF;
+    --gold-soft:#C9A8E9;
+    --clay:#9C3D6B;
+    --clay-soft:#C97DA0;
+    --teal:#5B3FA0;
+    --teal-soft:#9B82C4;
+    --mist:#B8A9C9;
+    --ink:#2D1E3E;
+    --line:#DCCBEA;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter', sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.6;
+  }
+  h1,h2,h3{font-family:'Fraunces', serif; font-weight:500; letter-spacing:-0.01em;}
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  a{color:inherit;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    display:flex; align-items:center; gap:20px;
+    padding:14px 24px;
+    background:rgba(34,21,48,0.95);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(139,95,191,0.25);
+  }
+  nav .brand{color:var(--gold-soft); font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; white-space:nowrap; flex-shrink:0;}
+  nav ul{
+    list-style:none; display:flex; gap:16px;
+    overflow-x:auto; white-space:nowrap;
+    scrollbar-width:none; -ms-overflow-style:none;
+  }
+  nav ul::-webkit-scrollbar{display:none;}
+  nav a{
+    color:var(--mist); text-decoration:none; font-size:11.5px;
+    font-family:'IBM Plex Mono',monospace; letter-spacing:0.02em;
+    text-transform:uppercase; transition:color .15s; white-space:nowrap;
+  }
+  nav a:hover{color:var(--gold-soft);}
+
+  /* ---------- ACT 1: RELATO (dark) ---------- */
+  .act-dark{
+    background:
+      radial-gradient(ellipse at 20% -10%, rgba(139,95,191,0.10), transparent 55%),
+      linear-gradient(180deg, var(--stone-950), var(--stone-900));
+    color:var(--paper);
+    position:relative;
+  }
+  .act-dark::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      repeating-linear-gradient(115deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 34px),
+      repeating-linear-gradient(25deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 46px);
+    pointer-events:none;
+  }
+  .wrap{max-width:920px; margin:0 auto; padding:0 32px; position:relative; z-index:1;}
+
+  .hero{padding:96px 0 80px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.12em;
+    text-transform:uppercase; color:var(--gold-soft); margin-bottom:22px;
+  }
+  .hero h1{font-size:clamp(34px,6vw,58px); line-height:1.08; color:var(--paper); max-width:15ch;}
+  .hero .sub{font-style:italic; font-family:'Fraunces',serif; font-size:20px; color:var(--gold-soft); margin-top:18px;}
+  .meta-row{display:flex; gap:28px; flex-wrap:wrap; margin-top:44px; padding-top:28px; border-top:1px solid rgba(139,95,191,0.25);}
+  .meta-item .label{font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--mist);}
+  .meta-item .value{font-size:16px; margin-top:4px; color:var(--paper);}
+  .meta-item .value.editable{color:var(--gold-soft); border-bottom:1px dashed var(--gold);}
+
+  section{padding:72px 0;}
+  .kicker{
+    font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.1em;
+    text-transform:uppercase; margin-bottom:14px;
+  }
+  .act-dark .kicker{color:var(--gold-soft);}
+  section h2{font-size:clamp(24px,3.4vw,32px); margin-bottom:20px;}
+  .act-dark section h2{color:var(--paper);}
+  .lede{font-size:17px; max-width:66ch; color:var(--mist);}
+  .act-dark p{color:#D9D2C2;}
+  .card-dark{
+    background:rgba(255,255,255,0.03);
+    border:1px solid rgba(139,95,191,0.2);
+    border-radius:4px;
+    padding:28px;
+    margin-top:24px;
+  }
+  .source-tag{
+    display:inline-block; margin-top:18px; font-family:'IBM Plex Mono',monospace;
+    font-size:12px; color:var(--gold-soft); border:1px solid rgba(139,95,191,0.4);
+    padding:6px 12px; border-radius:20px;
+  }
+
+  /* Camino del Héroe strip */
+  .hero-path{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; margin-top:28px;}
+  .hero-step{
+    border-left:2px solid var(--gold); padding:10px 16px;
+    background:rgba(255,255,255,0.02);
+  }
+  .act-light .hero-step{background:#fff; border-left-color:var(--teal);}
+  .hero-step .n{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--gold-soft);}
+  .act-light .hero-step .n{color:var(--teal);}
+  .hero-step .t{font-size:14px; margin-top:4px; color:var(--paper);}
+  .act-light .hero-step .t{color:var(--stone-900);}
+  .hero-step .d{font-size:12.5px; margin-top:6px; color:var(--mist);}
+  .act-light .hero-step .d{color:#5C564A;}
+
+  /* ---------- TRANSITION SEAM ---------- */
+  .seam{
+    position:relative; height:150px;
+    background:linear-gradient(180deg, var(--stone-900) 0%, var(--paper) 100%);
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden;
+  }
+  .seam svg{position:absolute; top:0; left:0; width:100%; height:100%;}
+  .seam .tag{
+    position:relative; z-index:2;
+    font-family:'IBM Plex Mono',monospace; font-size:13px; letter-spacing:0.25em;
+    text-transform:uppercase; color:var(--stone-900);
+    background:var(--gold-soft); padding:8px 22px; border-radius:2px;
+  }
+
+  /* ---------- ACT 2: SISTEMA (light/technical) ---------- */
+  .act-light{background:var(--paper);}
+  .act-light .kicker{color:var(--teal);}
+  .act-light h2{color:var(--stone-900);}
+  .act-light .lede{color:#5C564A;}
+
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+  @media (max-width:720px){ .grid-2{grid-template-columns:1fr;} }
+  .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  @media (max-width:820px){ .grid-3{grid-template-columns:1fr 1fr;} }
+  @media (max-width:560px){ .grid-3{grid-template-columns:1fr;} }
+
+  table{width:100%; border-collapse:collapse; margin-top:20px; font-size:14.5px;}
+  th,td{text-align:left; padding:12px 14px; border-bottom:1px solid var(--line); vertical-align:top;}
+  th{font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.05em; color:var(--teal); border-bottom:2px solid var(--teal);}
+  tr:hover td{background:rgba(91,63,160,0.04);}
+
+  .card{
+    background:#fff; border:1px solid var(--line); border-radius:6px; padding:22px;
+  }
+
+  /* Storyboard */
+  .sb-card{background:#fff; border:1px solid var(--line); border-radius:6px; overflow:hidden;}
+  .sb-thumb{
+    aspect-ratio:16/9; width:100%;
+    background:
+      repeating-linear-gradient(45deg, var(--paper-2), var(--paper-2) 10px, #fff 10px, #fff 20px);
+    border-bottom:1px dashed var(--line);
+    display:flex; align-items:center; justify-content:center; text-align:center; padding:14px;
+  }
+  .sb-thumb span{font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:#8C7A9E;}
+  .sb-body{padding:16px;}
+  .sb-num{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--clay);}
+  .sb-title{font-size:14.5px; font-weight:600; margin:4px 0 6px;}
+  .sb-desc{font-size:13px; color:#5C564A;}
+  .sb-time{
+    display:inline-block; margin-top:10px; font-family:'IBM Plex Mono',monospace;
+    font-size:11px; color:var(--teal); border:1px solid var(--teal-soft); border-radius:12px; padding:2px 9px;
+  }
+  details{margin-top:10px;}
+  details summary{cursor:pointer; font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--gold); letter-spacing:0.03em;}
+  details p{font-size:12.5px; margin-top:8px; color:#5C564A; background:var(--paper-2); padding:10px; border-radius:4px;}
+
+  /* Guion breve */
+  .script-block{border-left:3px solid var(--gold); padding:14px 20px; margin-top:16px; background:#fff; border-radius:0 6px 6px 0;}
+  .script-part{font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; color:var(--teal); letter-spacing:0.05em; margin-bottom:6px;}
+  .script-block p{color:#3B2A52; font-size:14.5px;}
+  .script-block p + p{margin-top:8px;}
+  .script-block em{color:#5C564A;}
+
+  /* EPS + actors */
+  .badge{
+    display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:11px;
+    padding:3px 10px; border-radius:12px; letter-spacing:0.03em;
+  }
+  .badge-fail{background:rgba(156,61,107,0.1); color:var(--clay); border:1px solid rgba(156,61,107,0.3);}
+  .badge-ok{background:rgba(91,63,160,0.1); color:var(--teal); border:1px solid rgba(91,63,160,0.3);}
+
+  /* AI evidence */
+  .ai-field{
+    border:1px dashed var(--mist); border-radius:6px; padding:16px; margin-top:10px;
+    background:#fff;
+  }
+  .ai-field .label{font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; color:var(--clay); letter-spacing:0.05em;}
+  .ai-field .fill{font-size:13.5px; color:#8C7A9E; margin-top:6px; font-style:italic;}
+
+  /* Video / presentation / link placeholders */
+  .frame-placeholder{
+    aspect-ratio:16/9; border-radius:6px;
+    background:repeating-linear-gradient(45deg, var(--paper-2), var(--paper-2) 10px, #fff 10px, #fff 20px);
+    border:1px dashed var(--mist);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:8px; padding:24px;
+  }
+  .frame-placeholder .big{font-family:'IBM Plex Mono',monospace; font-size:13px; color:#8C7A9E;}
+  .frame-placeholder .small{font-size:12px; color:#A895B8; max-width:36ch;}
+
+  .link-box{
+    display:flex; align-items:center; gap:12px; background:#fff; border:1px dashed var(--mist);
+    border-radius:6px; padding:16px 20px; margin-top:20px;
+  }
+  .link-box .url{font-family:'IBM Plex Mono',monospace; font-size:14px; color:var(--teal); flex:1; word-break:break-all;}
+  .link-box .tag2{font-family:'IBM Plex Mono',monospace; font-size:11px; color:#A895B8; text-transform:uppercase;}
+
+  footer{
+    background:var(--stone-950); color:var(--mist); padding:52px 0 40px;
+  }
+  footer h2{color:var(--paper); font-size:20px; margin-bottom:16px;}
+  footer .credit-line{font-size:14px; margin-bottom:8px;}
+  footer .credit-line b{color:var(--paper); font-weight:500;}
+  footer .fine{margin-top:30px; font-family:'IBM Plex Mono',monospace; font-size:11px; color:#7A7466;}
+
+  .diagram-caption{font-family:'IBM Plex Mono',monospace; font-size:11px; color:#8C7A9E; margin-top:10px;
+   text-align:center;}
+   /* ---------- IMAGEN DEL RELATO ---------- */
+
+.relato-imagen{
+  width:100%;
+  margin:30px 0;
+  border-radius:8px;
+  overflow:hidden;
+  border:1px solid rgba(155,108,194,0.35);
+  box-shadow:
+    0 10px 35px rgba(18,13,26,0.35);
+  background:#1B1426;
+}
+
+.relato-imagen img{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:500px;
+  object-fit:cover;
+  transition:transform .4s ease;
+}
+
+.relato-imagen:hover img{
+  transform:scale(1.02);
+}
+.video-card {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  margin: 25px auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 15px;
+  overflow: hidden;
+  cursor: pointer;
+  background: #221530;
+  box-shadow: 0 20px 45px rgba(45, 30, 62, .20);
+}
+
+.video-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .5s ease;
+}
+
+.video-card:hover img {
+  transform: scale(1.03);
+}
+
+.video-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: rgba(34, 21, 48, .45);
+  color: white;
+  transition: background .3s ease;
+}
+
+.video-card:hover .video-overlay {
+  background: rgba(34, 21, 48, .30);
+}
+
+.play-button {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: #8B5FBF;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 28px;
+  padding-left: 4px;
+  box-sizing: border-box;
+  margin-bottom: 12px;
+  transition: transform .3s ease, background .3s ease;
+}
+
+.video-card:hover .play-button {
+  transform: scale(1.10);
+  background: #5B3FA0;
+}
+
+.video-overlay span {
+  font-family: Consolas, monospace;
+  font-size: 12px;
+  letter-spacing: .5px;
+}
+
+
+/* REPRODUCTOR DE YOUTUBE */
+
+.video-card iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+  .video-card {
+    border-radius: 10px;
+    margin: 20px auto;
+  }
+
+  .play-button {
+    width: 58px;
+    height: 58px;
+    font-size: 23px;
+  }
+
+  .video-overlay span {
+    font-size: 10px;
+  }
+
+}
+/* ================= STORYBOARD ================= */
+
+.sb-thumb{
+  aspect-ratio:16 / 9;
+  width:100%;
+
+  overflow:hidden;
+
+  background:#241B30;
+
+  border-bottom:1px solid rgba(155,108,194,.30);
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.sb-thumb img{
+  width:100%;
+  height:100%;
+
+  display:block;
+
+  object-fit:cover;
+
+  transition:transform .3s ease;
+}
+
+.sb-card:hover .sb-thumb img{
+  transform:scale(1.03);
+}
+
+.sb-card{
+  background:linear-gradient(
+    145deg,
+    #30243F 0%,
+    #241B30 100%
+  );
+
+  border:1px solid rgba(155,108,194,.30);
+
+  border-radius:8px;
+
+  overflow:hidden;
+
+  box-shadow:
+    0 8px 24px rgba(0,0,0,.22);
+}
+
+.sb-body{
+  padding:18px;
+}
+
+.sb-num{
+  font-family:'IBM Plex Mono',monospace;
+
+  font-size:11px;
+
+  color:#C9A6E8;
+
+  letter-spacing:.04em;
+}
+
+.sb-title{
+  color:#F5EFFA;
+
+  font-size:15px;
+
+  font-weight:600;
+
+  margin:6px 0 8px;
+}
+
+.sb-desc{
+  color:#D8CBE3;
+
+  font-size:13px;
+
+  line-height:1.55;
+}
+
+.sb-desc em{
+  color:#E8DEEF;
+}
+
+.sb-time{
+  display:inline-block;
+
+  margin-top:12px;
+
+  font-family:'IBM Plex Mono',monospace;
+
+  font-size:11px;
+
+  color:#C9A6E8;
+
+  border:1px solid #9871C5;
+
+  border-radius:12px;
+
+  padding:3px 10px;
+}
+/* =====================================================
+   EVIDENCIA DE IA
+   ===================================================== */
+
+.ai-solid{
+  border-style:solid !important;
+}
+
+.ai-field{
+  background:linear-gradient(
+    145deg,
+    #30243F 0%,
+    #241B30 100%
+  );
+
+  border:1px dashed rgba(155,108,194,.45);
+
+  border-radius:10px;
+
+  padding:20px;
+
+  box-shadow:
+    0 8px 25px rgba(18,13,26,.22);
+}
+
+.ai-field .label{
+  color:#C9A6E8;
+
+  font-family:'IBM Plex Mono',monospace;
+
+  font-size:12px;
+
+  font-weight:bold;
+
+  text-transform:uppercase;
+
+  letter-spacing:.05em;
+
+  margin-bottom:12px;
+}
+
+.ai-field .fill{
+  color:#E8DEEF;
+
+  font-size:14px;
+
+  line-height:1.65;
+}
+
+.ai-field .fill strong{
+  color:#F5EFFA;
+}
+
+.prompt-text{
+  font-size:13px !important;
+
+  line-height:1.7 !important;
+
+  color:#D8CBE3 !important;
+
+  font-style:italic;
+}
+
+
+/* ---------- IMÁGENES ---------- */
+
+.ai-image-field{
+  overflow:hidden;
+}
+
+.ai-image-box{
+  width:100%;
+
+  margin-top:10px;
+
+  background:#17111F;
+
+  border:1px solid rgba(155,108,194,.35);
+
+  border-radius:8px;
+
+  overflow:hidden;
+}
+
+.ai-image-box img{
+  display:block;
+
+  width:100%;
+
+  height:auto;
+
+  max-height:500px;
+
+  object-fit:contain;
+
+  background:#17111F;
+}
+
+.image-caption{
+  margin-top:10px;
+
+  color:#BBAAC9;
+
+  font-size:12px;
+
+  line-height:1.5;
+
+  font-style:italic;
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="brand">Kallami · Ing. Sistemas</span>
+  <ul>
+    <li><a href="#relato">Relato</a></li>
+    <li><a href="#video">Video</a></li>
+    <li><a href="#guion">Guion</a></li>
+    <li><a href="#storyboard">Storyboard</a></li>
+    <li><a href="#heroe">Héroe</a></li>
+    <li><a href="#actores">Actores</a></li>
+    <li><a href="#diagrama">Diagrama</a></li>
+    <li><a href="#eps">Entrada-Proceso-Salida</a></li>
+    <li><a href="#problema">Problema</a></li>
+    <li><a href="#ia">Uso de IA</a></li>
+    <li><a href="#presentacion">Presentación</a></li>
+    <li><a href="#enlace">Enlace</a></li>
+    <li><a href="#creditos">Créditos</a></li>
+  </ul>
+</nav>
+
+<!-- ================= ACT 1 — RELATO (dark) ================= -->
+<div class="act-dark">
+<div class="wrap">
+
+  <header class="hero" id="inicio">
+    <div class="eyebrow">Desafío 1 · Del relato a una experiencia audiovisual y digital</div>
+    <h1>La banda devorada por el cerro Kallami</h1>
+    <div class="sub">Del silencio al protocolo</div>
+    <div class="meta-row">
+      <div class="meta-item">
+        <div class="label">Mención</div>
+        <div class="value">Ingeniería de Sistemas</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Carrera</div>
+        <div class="value">Informática · Taller de Proyectos</div>
+      </div>
+    </div>
+  </header>
+
+  <section id="relato">
+    <div class="kicker">Relato elegido</div>
+
+    <h2>Una banda de música devorada por el cerro Kallami</h2>
+
+    <p class="lede">
+      Un relato oral aymara sobre una banda de músicos que sube al cerro Kallami 
+      a ensayar y descubre una puerta de piedra que se abre hacia una casa dorada. 
+      Todos entran fascinados por el hallazgo — todos menos el tamborista, que queda 
+      afuera cuando la puerta se cierra para siempre.
+    </p>
+
+    <!-- IMAGEN DEL RELATO -->
+    <div class="relato-imagen">
+      <img src="imagenes/panel.png" 
+           alt="Una banda de música devorada por el cerro Kallami">
+    </div>
+
+    <div class="card-dark">
+      <p>
+        Ahí van pues a tocar, a ensayar para que afinen su trompeta y toquen bien... 
+        de pronto se armó un ventarrón grande, oscuro nomás ha aparecido. Se abrió 
+        una puerta y dentro se veía una casa bien linda, ordenada y brillosa... 
+        cuando querían salirse, la puerta se ha cerrado, repentinamente. 
+        Solo el tamborista se había salvado.
+      </p>
+
+      <span class="source-tag">
+        Fuente: Alejandro Mamani, 28 años · Pucarani, Ikiaka, Comunidad Qhenaco Alto · julio de 2006
+      </span>
+    </div>
+</section>
+
+  <section id="adaptacion">
+    <div class="kicker">Adaptación</div>
+    <h2>Del relato al sistema</h2>
+    <p class="lede">El relato original respeta su contexto: no hay tecnología donde no corresponde. La reinterpretación no diseña una aplicación — modela el sistema completo: quiénes participan, qué información circula y dónde falló el proceso.</p>
+    <p style="margin-top:16px; max-width:66ch;">Lo que el relato muestra, leído como sistema, es un proceso sin protocolo de autorización: hay una necesidad, hay actores, pero falta un paso de solicitud de permiso antes de usar el recurso. La comunidad actual corrigió esa falla incorporando el <em>q'oanchar</em> — una ofrenda que funciona como solicitud formal de acceso — antes de ensayar en el cerro.</p>
+  </section>
+
+</div>
+</div>
+
+<!-- ================= SEAM / TRANSITION ================= -->
+<div class="seam">
+  <svg viewBox="0 0 1200 150" preserveAspectRatio="none">
+    <polygon points="0,0 1200,0 1200,60 1120,68 1040,55 960,72 880,58 800,75 720,60 640,80 560,62 480,78 400,58 320,74 240,60 160,76 80,62 0,72" fill="#221530"/>
+    <line x1="0" y1="118" x2="1200" y2="118" stroke="#5B3FA0" stroke-width="1" stroke-dasharray="2 10" opacity="0.5"/>
+  </svg>
+  <div class="tag">Hoy</div>
+</div>
+
+<!-- ================= ACT 2 — SISTEMA (light) — orden exacto del desafío ================= -->
+<div class="act-light">
+<div class="wrap">
+
+  <!-- 1. Video de máximo 2 minutos -->
+  <!-- =========================================================
+     01. VIDEO FINAL
+========================================================= -->
+
+<section id="video">
+
+  <div class="kicker">
+    01 · Video final
+  </div>
+
+  <h2>
+    Video narrativo (máx. 2 minutos)
+  </h2>
+
+
+  <!-- =====================================================
+       REPRODUCTOR DE YOUTUBE
+  ====================================================== -->
+
+  <div class="video-card">
+
+    <iframe
+      id="youtubeVideo"
+      src="https://www.youtube.com/embed/FRk9IWrNptQ?rel=0&modestbranding=1"
+      title="Video narrativo: Una banda de música devorada por el cerro Kallami"
+      frameborder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen>
+    </iframe>
+
+  </div>
+
+</section>
+
+
+<!-- =========================================================
+     JAVASCRIPT DEL VIDEO
+========================================================= -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const video = document.getElementById("youtubeVideo");
+
+  /*
+    Comprobamos que el reproductor exista
+    y mostramos un mensaje en consola.
+  */
+
+  if (video) {
+
+    video.addEventListener("load", function () {
+
+      console.log("Reproductor de YouTube cargado.");
+
+    });
+
+  }
+
+});
+
+</script>
+  <!-- 2. Guion breve + Storyboard -->
+  <section id="guion">
+    <div class="kicker">02 · Guion breve</div>
+    <h2>Guion en tres partes</h2>
+    <p class="lede">Versión resumida del guion completo, dividida según la estructura sugerida: relato original, reinterpretación actual y cierre.</p>
+
+    <div class="script-block">
+      <div class="script-part">Parte A · Relato adaptado (0:00–1:20)</div>
+      <p>Tres músicos caminaban por el frío sendero de la cumbre, buscando el lugar perfecto para su melodía. De pronto, una imponente y misteriosa formación rocosa detuvo sus pasos, dejándolos completamente admirados. Tras contemplarla, avanzaron unos metros y decidieron acomodarse para comenzar el ensayo. Pero al sonar los primeros acordes, el clima cambió bruscamente y una densa tormenta empezó a formarse. Miraron al cielo aterrorizados mientras los truenos y la niebla los rodeaban sin piedad.</p>
+      <p>Al descender la mirada entre la tempestad, descubrieron que en la base de la roca se abría la entrada a una extraña cueva. Fascinados por lo que veían, entraron por el costado buscando refugio y respuestas. Sin medir el peligro, dos de los músicos se adentraron en la penumbra, explorando y tocando todo lo que encontraban. De forma repentina, la entrada a la cueva se cerró de golpe, atrapando a los dos músicos en su interior. El tamborista dio unos pasos atrás, dejó caer su instrumento y corrió desconsolado a la puerta de piedra.</p>
+    </div>
+
+    <div class="script-block">
+      <div class="script-part">Parte B · Lectura de sistemas (1:20–1:30)</div>
+      <p>Este evento representa un fallo en el control de acceso. La cueva actúa como un sistema donde ingresar sin pedir permiso equivale a intentar acceder a un proceso sin autenticación: al no presentar la validación requerida, el sistema se bloquea por seguridad y genera un resultado de pérdida. En cambio, si se cumple el protocolo de solicitud y se presenta el permiso adecuado como una ofrenda, la decisión del sistema es favorable y se logra un acceso correcto y seguro. <em>[En pantalla: diagrama de la solución.]</em></p>
+    </div>
+
+    <div class="script-block">
+      <div class="script-part">Parte C · Reinterpretación actual (1:30–1:50)</div>
+      <p>La historia toma un nuevo rumbo cuando otros tres músicos llegan a la misma cumbre desde un ángulo diferente. Entendiendo la importancia del respeto a la naturaleza, antes de tocar decidieron preparar una ofrenda a la Pachamama con hojas de coca para pedir su permiso. Con la bendición de la cumbre concedida, se organizaron tranquilamente y prepararon sus instrumentos.</p>
+    </div>
+
+    <div class="script-block">
+      <div class="script-part">Parte D · Cierre y créditos (1:50–2:05)</div>
+      <p>Los músicos tocan en paz, esta vez todos juntos. <em>Créditos finales:</em> relato original de Alejandro Mamani (Pucarani, julio de 2006), narración con LuvVoice, escenas generadas con Viggle AI, edición en CapCut.</p>
+    </div>
+  </section>
+
+  <section id="storyboard">
+
+  <div class="kicker">Storyboard</div>
+
+  <h2>12 escenas</h2>
+
+  <p class="lede">
+    Reemplaza cada recuadro punteado con el fotograma real de tu video.
+    El texto en cursiva es la narración exacta de esa escena.
+  </p>
+
+
+  <div class="grid-3" style="margin-top:28px;">
+
+
+    <!-- ================= ESCENA 1 ================= -->
+
+    <div class="sb-card">
+
+      <div class="sb-thumb">
+        <img 
+          src="imagenes/img1.jpeg"
+          alt="Escena 1 - Camino a la cumbre"
+        >
+      </div>
+
+      <div class="sb-body">
+
+        <div class="sb-num">
+          ESC. 01 · General
+        </div>
+
+        <div class="sb-title">
+          Camino a la cumbre
+        </div>
+
+        <div class="sb-desc">
+          <em>
+            "Tres músicos caminaban por el frío sendero de la cumbre,
+            buscando el lugar perfecto para su melodía."
+          </em>
+        </div>
+
+        <span class="sb-time">
+          0:00–0:08
+        </span>
+
+      </div>
+    </div>
+
+
+    <!-- ================= ESCENA 2 ================= -->
+
+    <div class="sb-card">
+
+      <div class="sb-thumb">
+        <img 
+          src="imagenes/img2.jpeg"
+          alt="Escena 2 - La formación rocosa"
+        >
+      </div>
+
+      <div class="sb-body">
+
+        <div class="sb-num">
+          ESC. 02 · General/Medio
+        </div>
+
+        <div class="sb-title">
+          La formación rocosa
+        </div>
+
+        <div class="sb-desc">
+          <em>
+            "Una imponente y misteriosa formación rocosa detuvo sus pasos,
+            dejándolos completamente admirados."
+          </em>
+        </div>
+
+        <span class="sb-time">
+          0:08–0:15
+        </span>
+
+      </div>
+    </div>
+
+
+    <!-- ================= ESCENA 3 ================= -->
+
+    <div class="sb-card">
+
+      <div class="sb-thumb">
+        <img 
+          src="imagenes/img3.jpeg"
+          alt="Escena 3 - Se acomodan para tocar"
+        >
+      </div>
+
+      <div class="sb-body">
+
+        <div class="sb-num">
+          ESC. 03 · Medio
+        </div>
+
+        <div class="sb-title">
+          Se acomodan para tocar
+        </div>
+
+        <div class="sb-desc">
+          <em>
+            "Avanzaron unos metros y decidieron acomodarse para comenzar
+            el ensayo."
+          </em>
+        </div>
+
+        <span class="sb-time">
+          0:15–0:20
+        </span>
+
+      </div>
+    </div>
+
+
+    <!-- ================= ESCENA 4 ================= -->
+
+    <div class="sb-card">
+
+      <div class="sb-thumb">
+        <img 
+          src="imagenes/img4.jpeg"
+          alt="Escena 4 - Se forma la tormenta"
+        >
+      </div>
+
+      <div class="sb-body">
+
+        <div class="sb-num">
+          ESC. 04 · General
+        </div>
+
+        <div class="sb-title">
+          Se forma la tormenta
+        </div>
+
+        <div class="sb-desc">
+          <em>
+            "Al sonar los primeros acordes, el clima cambió bruscamente
+            y una densa tormenta empezó a formarse."
+          </em>
+        </div>
+
+        <span class="sb-time">
+          0:20–0:30
+        </span>
+
+      </div>
+    </div>
+
+
+    <!-- ================= ESCENA 5 ================= -->
+
+    <div class="sb-card">
+
+      <div class="sb-thumb">
+        <img 
+          src="imagenes/img5.jpeg"
+          alt="Escena 5 - Truenos y niebla"
+        >
+      </div>
+
+      <div class="sb-body">
+
+        <div class="sb-num">
+          ESC. 05 · Primer plano
+        </div>
+
+        <div class="sb-title">
+          Truenos y niebla
+        </div>
+
+        <div class="sb-desc">
+          <em>
+            "Miraron al cielo aterrorizados mientras los truenos y la niebla
+            los rodeaban sin piedad."
+          </em>
+        </div>
+
+        <span class="sb-time">
+          0:30–0:38
+        </span>
+
+      </div>
+    </div>
+
+
+    <!-- ================= ESCENA 6 ================= -->
+
+    <div class="sb-card">
+
+      <div class="sb-thumb">
+        <img 
+          src="imagenes/img6.jpeg"
+          alt="Escena 6 - Se revela la cueva"
+        >
+      </div>
+
+      <div class="sb-body">
+
+        <div class="sb-num">
+          ESC. 06 · Primer plano → tilt down
+        </div>
+
+        <div class="sb-title">
+          Se revela la cueva
+        </div>
+
+        <div class="sb-desc">
+          <em>
+            "Al descender la mirada entre la tempestad, descubrieron que
+            en la base de la roca se abría la entrada a una extraña cueva."
+          </em>
+        </div>
+
+        <span class="sb-time">
+          0:38–0:45
+        </span>
+
+      </div>
+    </div>
+
+
+    <!-- ================= ESCENA 7 ================= -->
+
+    <div class="sb-card">
+
+      <div class="sb-thumb">
+        <img 
+          src="imagenes/img7.jpeg"
+          alt="Escena 7 - Se acercan a la entrada"
+        >
+      </div>
+
+      <div class="sb-body">
+
+        <div class="sb-num">
+          ESC. 07 · Medio
+        </div>
+
+        <div class="sb-title">
+          Se acercan a la entrada
+        </div>
+
+        <div class="sb-desc">
+          <em>
+            "Fascinados por lo que veían, entraron por el costado buscando
+            refugio y respuestas."
+          </em>
+        </div>
+
+        <span class="sb-time">
+          0:45–0:52
+        </span>
+
+      </div>
+    </div>
+
+
+    <!-- ================= ESCENA 8 ================= -->
+
+    <div class="sb-card">
+
+      <div class="sb-thumb">
+        <img 
+          src="imagenes/img8.jpeg"
+          alt="Escena 8 - Exploran la cueva"
+        >
+      </div>
+
+      <div class="sb-body">
+
+        <div class="sb-num">
+          ESC. 08 · Medio
+        </div>
+
+        <div class="sb-title">
+          Exploran la cueva
+        </div>
+
+        <div class="sb-desc">
+          <em>
+            "Sin medir el peligro, dos de los músicos se adentraron en la
+            penumbra, explorando y tocando todo lo que encontraban."
+          </em>
+        </div>
+
+        <span class="sb-time">
+          0:52–1:02
+        </span>
+
+      </div>
+    </div>
+
+
+    <!-- ================= ESCENA 9 ================= -->
+
+    <div class="sb-card">
+
+      <div class="sb-thumb">
+        <img 
+          src="imagenes/img9.jpeg"
+          alt="Escena 9 - La cueva se cierra"
+        >
+      </div>
+
+      <div class="sb-body">
+
+        <div class="sb-num">
+          ESC. 09 · Medio/General
+        </div>
+
+        <div class="sb-title">
+          La cueva se cierra
+        </div>
+
+        <div class="sb-desc">
+          <em>
+            "De forma repentina, la entrada a la cueva se cerró de golpe,
+            atrapando a los dos músicos en su interior."
+          </em>
+        </div>
+
+        <span class="sb-time">
+          1:02–1:10
+        </span>
+
+      </div>
+    </div>
+
+
+    <!-- ================= ESCENA 10 ================= -->
+
+    <div class="sb-card">
+
+      <div class="sb-thumb">
+        <img 
+          src="imagenes/img10.jpeg"
+          alt="Escena 10 - El tamborista, solo"
+        >
+      </div>
+
+      <div class="sb-body">
+
+        <div class="sb-num">
+          ESC. 10 · Primer plano
+        </div>
+
+        <div class="sb-title">
+          El tamborista, solo
+        </div>
+
+        <div class="sb-desc">
+          <em>
+            "Dio unos pasos atrás, dejó caer su instrumento y corrió
+            desconsolado a la puerta de piedra."
+          </em>
+        </div>
+
+        <span class="sb-time">
+          1:10–1:20
+        </span>
+
+      </div>
+    </div>
+
+
+    <!-- ================= DIAGRAMA ================= -->
+
+    <div 
+      class="sb-card"
+      style="grid-column:1 / -1; border-style:dashed; background:var(--paper-2);"
+    >
+
+      <div class="sb-body">
+
+        <div class="sb-num">
+          RECURSO GRÁFICO · sin movimiento
+        </div>
+
+        <div class="sb-title">
+          Diagrama de la solución
+        </div>
+        <div class="sb-thumb">
+        <img 
+          src="imagenes/diagrama.png"
+          alt="Diagrama de la solución"
+        >
+      </div>
+
+        <div class="sb-desc">
+          Aparece el diagrama Entrada → Proceso → Salida explicando
+          el fallo de control de acceso y la corrección con autorización
+          (ver sección "Diagrama" y "Entrada → Proceso → Salida" más abajo).
+        </div>
+
+        <span class="sb-time">
+          1:20–1:30
+        </span>
+
+      </div>
+    </div>
+
+
+    <!-- ================= ESCENA 11 ================= -->
+
+    <div class="sb-card">
+
+      <div class="sb-thumb">
+        <img 
+          src="imagenes/img11.jpeg"
+          alt="Escena 11 - Llegan los nuevos músicos"
+        >
+      </div>
+
+      <div class="sb-body">
+
+        <div class="sb-num">
+          ESC. 11 · General
+        </div>
+
+        <div class="sb-title">
+          Llegan los nuevos músicos
+        </div>
+
+        <div class="sb-desc">
+          <em>
+            "La historia toma un nuevo rumbo cuando otros tres músicos
+            llegan a la misma cumbre desde un ángulo diferente."
+          </em>
+        </div>
+
+        <span class="sb-time">
+          1:30–1:38
+        </span>
+
+      </div>
+    </div>
+
+
+    <!-- ================= ESCENA 12 ================= -->
+
+    <div class="sb-card">
+
+      <div class="sb-thumb">
+        <img 
+          src="imagenes/img12.jpeg"
+          alt="Escena 12 - Ofrenda a la Pachamama"
+        >
+      </div>
+
+      <div class="sb-body">
+
+        <div class="sb-num">
+          ESC. 12 · Medio/Primer plano
+        </div>
+
+        <div class="sb-title">
+          Ofrenda a la Pachamama
+        </div>
+
+        <div class="sb-desc">
+          <em>
+            "Antes de tocar decidieron preparar una ofrenda a la Pachamama
+            con hojas de coca para pedir su permiso. Con la bendición concedida,
+            se organizaron y prepararon sus instrumentos."
+          </em>
+        </div>
+
+        <span class="sb-time">
+          1:38–1:50
+        </span>
+
+      </div>
+    </div>
+
+
+  </div>
+</section>
+
+  <!-- 3. Camino del Héroe -->
+  <section id="heroe">
+    <div class="kicker">03 · Camino del héroe</div>
+    <h2>Aplicado al relato y su reinterpretación</h2>
+    <div class="hero-table-wrapper">
+  <table class="hero-table">
+    <thead>
+      <tr>
+        <th>N.º</th>
+        <th>Etapa</th>
+        <th>Descripción</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td>01</td>
+        <td>Mundo ordinario</td>
+        <td>La banda vive su rutina de ensayo junto al cerro.</td>
+      </tr>
+
+      <tr>
+        <td>02</td>
+        <td>Llamado</td>
+        <td>Suben a ensayar y afinar la trompeta antes de una fiesta.</td>
+      </tr>
+
+      <tr>
+        <td>03</td>
+        <td>Duda</td>
+        <td>Dudan un instante frente a la puerta que se abre en la roca.</td>
+      </tr>
+
+      <tr>
+        <td>04</td>
+        <td>Mentor o ayuda</td>
+        <td>El conocimiento heredado del tamborista: pedir permiso antes.</td>
+      </tr>
+
+      <tr>
+        <td>05</td>
+        <td>Cruce del umbral</td>
+        <td>La banda actual cruza el umbral tras hacer la ofrenda.</td>
+      </tr>
+
+      <tr>
+        <td>06</td>
+        <td>Pruebas</td>
+        <td>¿Qué pasa cuando falta la autorización? El relato lo advierte.</td>
+      </tr>
+
+      <tr>
+        <td>07</td>
+        <td>Gran desafío</td>
+        <td>La puerta se cierra; el tamborista queda solo afuera.</td>
+      </tr>
+
+      <tr>
+        <td>08</td>
+        <td>Recompensa</td>
+        <td>El protocolo correcto, transmitido de generación en generación.</td>
+      </tr>
+
+      <tr>
+        <td>09</td>
+        <td>Regreso</td>
+        <td>La banda actual regresa del cerro, completa y sana.</td>
+      </tr>
+
+      <tr>
+        <td>10</td>
+        <td>Transformación</td>
+        <td>De un sistema sin control de acceso a uno con autorización previa.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+  </section>
+
+  <!-- 4. Lista de actores y función de cada uno -->
+  <section id="actores">
+    <div class="kicker">04 · Lista de actores y función de cada uno</div>
+    <h2>¿Quién participa en el sistema?</h2>
+    <table>
+      <tr><th>Actor</th><th>Función en el sistema</th></tr>
+      <tr><td>Los músicos (banda)</td><td>Usuarios que necesitan acceder a un recurso compartido (el cerro) para ensayar.</td></tr>
+      <tr><td>Los anchanchos</td><td>Habitantes/guardianes del espacio; controlan el acceso al recurso.</td></tr>
+      <tr><td>El Achachila (Kallami)</td><td>Autoridad que otorga o niega el permiso de uso del recurso.</td></tr>
+      <tr><td>El tamborista (Florencio Mamani)</td><td>Único testigo del fallo; transmisor de la información a la siguiente generación.</td></tr>
+      <tr><td>La banda actual</td><td>Usuarios que aplican el protocolo corregido: piden permiso antes de usar el recurso.</td></tr>
+      <tr><td>Alejandro Mamani (narrador)</td><td>Conserva y transmite el conocimiento del sistema entre generaciones.</td></tr>
+    </table>
+  </section>
+
+  <!-- 5. Diagrama sencillo del proceso -->
+  <section id="diagrama">
+    <div class="kicker">05 · Diagrama sencillo del proceso</div>
+    <h2>¿Cómo funciona el sistema completo?</h2>
+    <svg width="100%" viewBox="0 0 680 472" role="img" style="margin-top:10px; background:#fff; border:1px solid var(--line); border-radius:6px;">
+      <title>Diagrama del proceso de acceso al cerro Kallami</title>
+      <desc>Flujo desde la necesidad hasta la decisión de autorización, ramificado en pérdida (sin permiso) y éxito (con permiso).</desc>
+      <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#8C7A9E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+
+      <rect x="250" y="20" width="180" height="44" rx="8" fill="#F4EEFA" stroke="#B8A9C9" stroke-width="0.5"/>
+      <text x="340" y="42" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono, monospace" font-size="14" fill="#3B2A52">Necesidad</text>
+      <line x1="340" y1="64" x2="340" y2="84" stroke="#8C7A9E" stroke-width="0.5" marker-end="url(#arrow)"/>
+
+      <rect x="250" y="84" width="180" height="44" rx="8" fill="#F4EEFA" stroke="#B8A9C9" stroke-width="0.5"/>
+      <text x="340" y="106" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono, monospace" font-size="14" fill="#3B2A52">Actores</text>
+      <line x1="340" y1="128" x2="340" y2="148" stroke="#8C7A9E" stroke-width="0.5" marker-end="url(#arrow)"/>
+
+      <rect x="250" y="148" width="180" height="56" rx="8" fill="#EDE3F7" stroke="#8B5FBF" stroke-width="0.5"/>
+      <text x="340" y="166" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono, monospace" font-size="14" fill="#4A2E73">Solicitud</text>
+      <text x="340" y="184" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono, monospace" font-size="12" fill="#6B4FA0">Pedir permiso</text>
+      <line x1="340" y1="204" x2="340" y2="224" stroke="#8C7A9E" stroke-width="0.5" marker-end="url(#arrow)"/>
+
+      <rect x="250" y="224" width="180" height="56" rx="8" fill="#EDE3F7" stroke="#8B5FBF" stroke-width="0.5"/>
+      <text x="340" y="242" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono, monospace" font-size="14" fill="#4A2E73">Decisión</text>
+      <text x="340" y="260" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono, monospace" font-size="12" fill="#6B4FA0">¿Hubo autorización?</text>
+
+      <path d="M340 280L340 300L190 300L190 320" fill="none" stroke="#8C7A9E" stroke-width="0.5" marker-end="url(#arrow)"/>
+      <path d="M340 280L340 300L490 300L490 320" fill="none" stroke="#8C7A9E" stroke-width="0.5" marker-end="url(#arrow)"/>
+
+      <rect x="60" y="320" width="260" height="56" rx="8" fill="#F5E3EE" stroke="#9C3D6B" stroke-width="0.5"/>
+      <text x="190" y="338" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono, monospace" font-size="14" fill="#6B2249">Sin autorización</text>
+      <text x="190" y="356" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono, monospace" font-size="12" fill="#9C3D6B">Acceso sin permiso</text>
+      <line x1="190" y1="376" x2="190" y2="396" stroke="#8C7A9E" stroke-width="0.5" marker-end="url(#arrow)"/>
+
+      <rect x="360" y="320" width="260" height="56" rx="8" fill="#E7E1F5" stroke="#5B3FA0" stroke-width="0.5"/>
+      <text x="490" y="338" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono, monospace" font-size="14" fill="#392764">Con autorización</text>
+      <text x="490" y="356" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono, monospace" font-size="12" fill="#5B3FA0">Acceso permitido</text>
+      <line x1="490" y1="376" x2="490" y2="396" stroke="#8C7A9E" stroke-width="0.5" marker-end="url(#arrow)"/>
+
+      <rect x="60" y="396" width="260" height="56" rx="8" fill="#F5E3EE" stroke="#9C3D6B" stroke-width="0.5"/>
+      <text x="190" y="414" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono, monospace" font-size="14" fill="#6B2249">Resultado: pérdida</text>
+      <text x="190" y="432" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono, monospace" font-size="12" fill="#9C3D6B">La banda desaparece</text>
+
+      <rect x="360" y="396" width="260" height="56" rx="8" fill="#E7E1F5" stroke="#5B3FA0" stroke-width="0.5"/>
+      <text x="490" y="414" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono, monospace" font-size="14" fill="#392764">Resultado: éxito</text>
+      <text x="490" y="432" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono, monospace" font-size="12" fill="#5B3FA0">Instrumentos afinados</text>
+    </svg>
+    <div class="diagram-caption">Necesidad → Actores → Solicitud → Decisión → Acción → Resultado</div>
+  </section>
+
+  <!-- 6. Entrada → Proceso → Salida -->
+  <section id="eps">
+    <div class="kicker">06 · Entrada → Proceso → Salida</div>
+    <h2>Comparación entre el proceso fallido y el corregido</h2>
+    <p class="lede">Ingresar sin pedir permiso equivale a intentar acceder a un proceso sin autenticación: al no presentar la validación requerida, el sistema se bloquea por seguridad. Si se cumple el protocolo de solicitud, la decisión del sistema es favorable.</p>
+
+    <div class="grid-2" style="margin-top:24px;">
+      <div>
+        <div class="badge badge-fail" style="margin-bottom:10px;">Sin autorización</div>
+        <svg width="100%" viewBox="0 0 500 300" role="img" style="background:#fff; border:1px solid var(--line); border-radius:6px;">
+          <title>Entrada, Proceso y Salida — sin autorización</title>
+          <desc>Entrada: tocar sin pedir permiso. Proceso: entran a la cueva sin ofrenda. Salida: puerta cerrada, pierden a los músicos.</desc>
+          <defs><marker id="epsA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#8C7A9E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+          <rect x="30" y="20" width="440" height="56" rx="8" fill="#F5E3EE" stroke="#9C3D6B" stroke-width="0.5"/>
+          <text x="250" y="38" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono, monospace" font-size="14" fill="#6B2249">Entrada</text>
+          <text x="250" y="56" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono, monospace" font-size="12" fill="#9C3D6B">Tocar sin pedir permiso</text>
+          <line x1="250" y1="76" x2="250" y2="116" stroke="#8C7A9E" stroke-width="0.5" marker-end="url(#epsA)"/>
+          <rect x="30" y="116" width="440" height="56" rx="8" fill="#F5E3EE" stroke="#9C3D6B" stroke-width="0.5"/>
+          <text x="250" y="134" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono, monospace" font-size="14" fill="#6B2249">Proceso</text>
+          <text x="250" y="152" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono, monospace" font-size="12" fill="#9C3D6B">Entran a la cueva sin ofrenda</text>
+          <line x1="250" y1="172" x2="250" y2="212" stroke="#8C7A9E" stroke-width="0.5" marker-end="url(#epsA)"/>
+          <rect x="30" y="212" width="440" height="56" rx="8" fill="#F5E3EE" stroke="#9C3D6B" stroke-width="0.5"/>
+          <text x="250" y="230" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono, monospace" font-size="14" fill="#6B2249">Salida</text>
+          <text x="250" y="248" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono, monospace" font-size="12" fill="#9C3D6B">Puerta cerrada: pierden a los músicos</text>
+        </svg>
+      </div>
+      <div>
+        <div class="badge badge-ok" style="margin-bottom:10px;">Con autorización</div>
+        <svg width="100%" viewBox="0 0 500 300" role="img" style="background:#fff; border:1px solid var(--line); border-radius:6px;">
+          <title>Entrada, Proceso y Salida — con autorización</title>
+          <desc>Entrada: intención de pedir permiso. Proceso: ofrenda a la Pachamama. Salida: tocan felices, todos regresan.</desc>
+          <defs><marker id="epsB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#8C7A9E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+          <rect x="30" y="20" width="440" height="56" rx="8" fill="#E7E1F5" stroke="#5B3FA0" stroke-width="0.5"/>
+          <text x="250" y="38" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono, monospace" font-size="14" fill="#392764">Entrada</text>
+          <text x="250" y="56" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono, monospace" font-size="12" fill="#5B3FA0">Intención de pedir permiso</text>
+          <line x1="250" y1="76" x2="250" y2="116" stroke="#8C7A9E" stroke-width="0.5" marker-end="url(#epsB)"/>
+          <rect x="30" y="116" width="440" height="56" rx="8" fill="#E7E1F5" stroke="#5B3FA0" stroke-width="0.5"/>
+          <text x="250" y="134" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono, monospace" font-size="14" fill="#392764">Proceso</text>
+          <text x="250" y="152" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono, monospace" font-size="12" fill="#5B3FA0">Ofrenda a la Pachamama (coca, aguayo)</text>
+          <line x1="250" y1="172" x2="250" y2="212" stroke="#8C7A9E" stroke-width="0.5" marker-end="url(#epsB)"/>
+          <rect x="30" y="212" width="440" height="56" rx="8" fill="#E7E1F5" stroke="#5B3FA0" stroke-width="0.5"/>
+          <text x="250" y="230" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono, monospace" font-size="14" fill="#392764">Salida</text>
+          <text x="250" y="248" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono, monospace" font-size="12" fill="#5B3FA0">Tocan felices; todos regresan</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Problema identificado y propuesta de mejora -->
+  <section id="problema">
+    <div class="kicker">07 · Problema identificado y propuesta de mejora</div>
+    <h2>Del fallo al protocolo</h2>
+    <div class="grid-2" style="margin-top:16px;">
+      <div class="card" style="border-left:3px solid var(--clay);">
+        <div class="badge badge-fail" style="margin-bottom:10px;">Problema</div>
+        <p>El sistema original no contaba con un mecanismo de autorización o control de acceso antes de que los actores interactuaran con el recurso. La ausencia de ese control derivó en una falla irreversible.</p>
+      </div>
+      <div class="card" style="border-left:3px solid var(--teal);">
+        <div class="badge badge-ok" style="margin-bottom:10px;">Propuesta de mejora</div>
+        <p>Incorporar un paso obligatorio de solicitud y autorización antes del acceso al recurso: solicitud → validación por un responsable → autorización → acceso → uso → registro de salida. Equivalente actual: un protocolo de reserva y autorización de uso para un espacio o equipo compartido.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:36px; font-size:18px;">Protocolo propuesto: autorización transparente</h3>
+    <svg width="100%" viewBox="0 0 680 360" role="img" style="margin-top:10px; background:#fff; border:1px solid var(--line); border-radius:6px;">
+      <title>Protocolo de autorización transparente</title>
+      <desc>Cuatro etapas secuenciales: Solicitud, Evaluación y consulta comunitaria, Acuerdo de beneficios, Autorización transparente.</desc>
+      <defs><marker id="arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#8C7A9E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+
+      <rect x="180" y="20" width="320" height="44" rx="8" fill="#E7E1F5" stroke="#5B3FA0" stroke-width="0.5"/>
+      <text x="340" y="42" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono, monospace" font-size="14" fill="#392764">Solicitud</text>
+      <line x1="340" y1="64" x2="340" y2="104" stroke="#8C7A9E" stroke-width="0.5" marker-end="url(#arrow2)"/>
+
+      <rect x="180" y="104" width="320" height="44" rx="8" fill="#E7E1F5" stroke="#5B3FA0" stroke-width="0.5"/>
+      <text x="340" y="126" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono, monospace" font-size="14" fill="#392764">Evaluación y consulta comunitaria</text>
+      <line x1="340" y1="148" x2="340" y2="188" stroke="#8C7A9E" stroke-width="0.5" marker-end="url(#arrow2)"/>
+
+      <rect x="180" y="188" width="320" height="44" rx="8" fill="#E7E1F5" stroke="#5B3FA0" stroke-width="0.5"/>
+      <text x="340" y="210" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono, monospace" font-size="14" fill="#392764">Acuerdo de beneficios</text>
+      <line x1="340" y1="232" x2="340" y2="272" stroke="#8C7A9E" stroke-width="0.5" marker-end="url(#arrow2)"/>
+
+      <rect x="180" y="272" width="320" height="44" rx="8" fill="#E7E1F5" stroke="#5B3FA0" stroke-width="0.5"/>
+      <text x="340" y="294" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono, monospace" font-size="14" fill="#392764">Autorización transparente</text>
+    </svg>
+    <div class="diagram-caption">Solicitud → Evaluación y consulta comunitaria → Acuerdo de beneficios → Autorización transparente</div>
+  </section>
+
+  <!-- ================= 08. EVIDENCIA DE IA ================= -->
+
+<section id="ia">
+
+  <div class="kicker">08 · Evidencia de IA</div>
+
+  <h2>Uso de Inteligencia Artificial</h2>
+
+  <p class="lede">
+    Durante el desarrollo del proyecto se utilizaron diferentes herramientas
+    de Inteligencia Artificial para generar las imágenes, animar las escenas
+    y producir la narración. A continuación se documentan los prompts,
+    resultados, limitaciones y correcciones realizadas durante el proceso.
+  </p>
+
+
+  <div class="grid-2" style="margin-top:20px;">
+
+
+    <!-- ================= HERRAMIENTAS ================= -->
+
+    <div class="ai-field ai-solid">
+
+      <div class="label">
+        Herramientas utilizadas
+      </div>
+
+      <div class="fill">
+
+        <strong>Gemini:</strong>
+        generación de imágenes de las escenas.
+
+        <br><br>
+
+        <strong>Viggle AI:</strong>
+        animación de las escenas a partir de las imágenes generadas.
+
+        <br><br>
+
+        <strong>LuvVoice:</strong>
+        generación de la narración de voz.
+
+        <br><br>
+
+        <strong>CapCut:</strong>
+        edición, montaje, unión de escenas y producción final del video.
+
+      </div>
+
+    </div>
+
+
+    <!-- ================= PROMPT GEMINI 1 ================= -->
+
+    <div class="ai-field">
+
+      <div class="label">
+        Prompt de imagen · Gemini 01
+      </div>
+
+      <div class="fill prompt-text">
+
+        "Fotografía cinematográfica hiperrealista en alta definición
+        y formato 16:9 ambientada en el altiplano boliviano junto al
+        Cerro Kallami, que retrata a tres jóvenes músicos aymaras de
+        piel morena vistiendo ponchos oscuros de lana y sombreros de
+        ala corta con sus trompetas doradas y tambores, variando según
+        la escena entre una iluminación dorada de atardecer mientras
+        caminan o tocan sus instrumentos tras formaciones rocosas en
+        forma de puertas naturales, y un ambiente dramático de tormenta
+        repentina con cielos oscuros y vientos fuertes que agitan sus
+        prendas mientras muestran expresiones de asombro y susto,
+        utilizando siempre una paleta de colores tierra y ocre."
+
+      </div>
+
+    </div>
+
+
+    <!-- ================= PROMPT GEMINI 2 ================= -->
+
+    <div class="ai-field">
+
+      <div class="label">
+        Prompt de imagen · Gemini 02
+      </div>
+
+      <div class="fill prompt-text">
+
+        "Fotografía cinematográfica hiperrealista en alta definición
+        y formato 16:9 ambientada en el altiplano andino, que retrata
+        una puerta natural de piedra en la ladera de un cerro abriéndose
+        para revelar una deslumbrante casa interna llena de objetos de
+        oro y luz cálida, contrastando con el exterior en penumbra
+        mientras tres jóvenes músicos aymaras se aproximan; la escena
+        progresa mostrando a los dos trompeteros explorando fascinados
+        el interior dorado mientras el tamborista permanece cauteloso
+        afuera, culminando en un momento de alta tensión donde la
+        entrada de roca se cierra por completo y el tamborista queda
+        solo en el exterior, golpeando desesperadamente la pared de
+        piedra sólida con expresión de angustia y desesperación."
+
+      </div>
+
+    </div>
+
+
+    <!-- ================= PROMPT GEMINI 3 ================= -->
+
+    <div class="ai-field">
+
+      <div class="label">
+        Prompt de imagen · Gemini 03
+      </div>
+
+      <div class="fill prompt-text">
+
+        "Fotografía cinematográfica hiperrealista en alta definición
+        y formato 16:9 ambientada en el altiplano boliviano contemporáneo,
+        que retrata la transición de la leyenda al presente en el Cerro
+        Kallami bajo una luz natural de mediodía y atardecer; la secuencia
+        muestra primero a tres músicos aymaras actuales llegando al
+        paisaje rocoso de apariencia cotidiana y sin elementos mágicos,
+        seguida por un plano medio solemne de un músico arrodillado
+        realizando de forma respetuosa un ritual de ofrenda con hojas
+        de coca frente a las puertas de roca, culminando en un plano
+        general sereno donde la banda toca sus instrumentos de viento
+        con expresiones satisfechas y armoniosas bajo la luz cálida
+        del atardecer, transmitiendo el perfeccionamiento de su música
+        y el respeto a la tradición."
+
+      </div>
+
+    </div>
+
+
+    <!-- ================= PROMPT VIGGLE 1 ================= -->
+
+    <div class="ai-field">
+
+      <div class="label">
+        Prompt de movimiento · Viggle AI 01
+      </div>
+
+      <div class="fill prompt-text">
+
+        "Secuencia de video cinematográfica en alta definición y formato
+        16:9 ambientada en el altiplano boliviano, que inicia con un
+        movimiento suave de cámara tipo travelling lateral y un dolly in
+        lento hacia una mística formación rocosa, revelando a tres músicos
+        aymaras en ponchos tradicionales y sombreros que permanecen casi
+        estáticos observando con asombro mientras la brisa mueve levemente
+        sus prendas y levanta polvo sutil a sus pies; la escena transiciona
+        con luz dorada de atardecer a un momento festivo donde interpretan
+        alegremente su música con bombo, trompeta y helicón entre sonrisas
+        y notas vibrantes, interrumpido de forma súbita y violenta por el
+        oscurecimiento del cielo con nubes de tormenta azul eléctrico y
+        púrpura, relámpagos cegadores y fuertes ráfagas de viento que
+        congelan la música y transforman sus rostros en expresiones de
+        pánico, terror y vulnerabilidad ante la fuerza desatada de la
+        naturaleza."
+
+      </div>
+
+    </div>
+
+
+    <!-- ================= PROMPT VIGGLE 2 ================= -->
+
+    <div class="ai-field">
+
+      <div class="label">
+        Prompt de movimiento · Viggle AI 02
+      </div>
+
+      <div class="fill prompt-text">
+
+        "Secuencia de video cinematográfica en alta definición y formato
+        16:9 que contrapone el caos exterior con un misterioso refugio
+        interior en los Andes; la cámara inicia elevándose desde los
+        músicos aterrorizados bajo una tormenta eléctrica de nubes
+        violáceas y rayos cegadores, descendiendo luego suavemente hasta
+        la entrada de una cueva mística iluminada por un cálido resplandor
+        dorado donde, en marcado contraste con el frío exterior, se revela
+        un santuario acogedor lleno de textiles andinos y vajilla de oro
+        reluciente que dos trompetistas exploran fascinados mientras el
+        tamborista observa desde afuera, culminando de forma drástica y
+        repentina cuando las gigantescas paredes de roca se mueven
+        bruscamente sellando la cueva de golpe, dejando al tamborista
+        atrapado afuera en el exterior en un gesto de absoluto impacto
+        y desesperación."
+
+      </div>
+
+    </div>
+
+
+    <!-- ================= PROMPT VIGGLE 3 ================= -->
+
+    <div class="ai-field">
+
+      <div class="label">
+        Prompt de movimiento · Viggle AI 03
+      </div>
+
+      <div class="fill prompt-text">
+
+        "Secuencia de video cinematográfica en alta definición y formato
+        16:9 que plasma el respeto ceremonial y la armonía andina; la
+        toma inicia en una ladera montañosa pacífica y desierta que se
+        interrumpe con la entrada de tres músicos andinos que, tras
+        contemplar las cumbres, se disponen a tocar hasta que uno de ellos
+        detiene a sus compañeros y se hinca con reverencia para extender
+        un tejido de aguayo, acomodando hojas de coca, vasijas con
+        incienso humeante y objetos ceremoniales en una ofrenda solemne
+        al cerro sagrado, culminando tras el ritual cuando el grupo recoge
+        la ofrenda, desciende hacia la inmensidad del altiplano y, bajo
+        la cálida luz dorada del atardecer frente a los imponentes
+        nevados, alza sus flautas y zampoña para dejar fluir sus melodías
+        en perfecta comunión con el paisaje."
+
+      </div>
+
+    </div>
+
+
+    <!-- ================= RESULTADO INICIAL ================= -->
+
+    <div class="ai-field ai-image-field">
+
+      <div class="label">
+        Resultado inicial
+      </div>
+
+      <div class="ai-image-box">
+
+        <img
+          src="imagenes/error.jpeg"
+          alt="Resultado inicial generado mediante Inteligencia Artificial"
+        >
+
+      </div>
+
+      <div class="image-caption">
+        Captura del primer resultado generado durante el proceso
+        de creación de las escenas.
+      </div>
+
+    </div>
+
+
+    <!-- ================= ERROR ================= -->
+
+    <div class="ai-field ai-solid">
+
+      <div class="label">
+        Error o limitación detectada
+      </div>
+
+      <div class="fill">
+
+        Varias herramientas de IA generan clips de solo 5 segundos,
+        lo que provocó cortes abruptos en las transiciones entre escenas.
+
+        <br><br>
+
+        También fue necesario ajustar los prompts y repetir algunas
+        generaciones para conseguir mayor continuidad visual entre
+        personajes, escenarios, iluminación y movimientos de cámara.
+
+      </div>
+
+    </div>
+
+
+    <!-- ================= CORRECCIÓN ================= -->
+
+    <div class="ai-field ai-solid">
+
+      <div class="label">
+        Corrección aplicada
+      </div>
+
+      <div class="fill">
+
+        Se generaron varias veces las imágenes y animaciones de cada
+        escena hasta lograr una continuidad visual aceptable entre
+        cortes.
+
+        <br><br>
+
+        Se ajustaron los encuadres, las características de los
+        personajes, la iluminación y los prompts de movimiento
+        utilizados en Viggle AI.
+
+        <br><br>
+
+        Finalmente, los clips seleccionados fueron organizados y
+        unidos en CapCut para conseguir una secuencia narrativa
+        coherente.
+
+      </div>
+
+    </div>
+
+
+    <!-- ================= RESULTADO MEJORADO ================= -->
+
+    <div class="ai-field ai-image-field">
+
+      <div class="label">
+        Resultado mejorado
+      </div>
+
+      <div class="ai-image-box">
+
+        <img
+          src="imagenes/img9.jpeg"
+          alt="Resultado mejorado después de las correcciones"
+        >
+
+      </div>
+
+      <div class="image-caption">
+        Captura del resultado final después de aplicar las correcciones
+        y ajustes realizados durante el proceso.
+      </div>
+
+    </div>
+
+
+    <!-- ================= EVIDENCIA GEMINI ================= -->
+
+    <div class="ai-field ai-image-field">
+
+      <div class="label">
+        Evidencia · Gemini
+      </div>
+
+      <div class="ai-image-box">
+
+        <img
+          src="imagenes/prueba_gemini.png"
+          alt="Evidencia del proceso de generación de imágenes en Gemini"
+        >
+
+      </div>
+
+      <div class="image-caption">
+        Evidencia del uso de Gemini para la generación de imágenes
+        utilizadas en las escenas del video.
+      </div>
+
+    </div>
+
+
+    <!-- ================= EVIDENCIA VIGGLE ================= -->
+
+    <div class="ai-field ai-image-field">
+
+      <div class="label">
+        Evidencia · Viggle AI
+      </div>
+
+      <div class="ai-image-box">
+
+        <img
+          src="imagenes/generacion_escenas.png"
+          alt="Evidencia del proceso de animación en Viggle AI"
+        >
+
+      </div>
+
+      <div class="image-caption">
+        Evidencia del proceso de animación de las escenas mediante
+        Viggle AI.
+      </div>
+
+    </div>
+
+
+  </div>
+
+<!-- =========================================================
+     09. PRESENTACIÓN INTEGRADA
+     Presentación HTML - sin PowerPoint, Canva ni Google Slides
+========================================================= -->
+
+<section id="presentacion">
+  <div class="kicker">09 · Página web con la presentación integrada</div>
+
+  <h2>Diapositivas del proyecto</h2>
+
+  <p class="lede">
+    Presentación interactiva del proyecto "La banda devorada por el cerro Kallami".
+    Las diapositivas se encuentran integradas directamente en esta página web.
+  </p>
+
+  <!-- PRESENTACIÓN -->
+  <div class="web-presentation">
+
+    <!-- Barra superior -->
+    <div class="presentation-top">
+      <div>
+        <span class="presentation-label">PRESENTACIÓN</span>
+        <span id="slideTitle">Desafío 1 · Del relato a una experiencia audiovisual y digital</span>
+      </div>
+
+      <div class="slide-counter">
+        <span id="currentSlide">01</span>
+        <span>/</span>
+        <span>10</span>
+      </div>
+    </div>
+
+
+    <!-- CONTENEDOR DE DIAPOSITIVAS -->
+    <div class="slides-container">
+
+      <!-- =====================================================
+           DIAPOSITIVA 1
+      ====================================================== -->
+      <article class="web-slide active dark-slide">
+
+        <div class="slide-content title-slide">
+
+          <div class="slide-eyebrow">
+            DESAFÍO 1 · DEL RELATO A UNA EXPERIENCIA AUDIOVISUAL Y DIGITAL
+          </div>
+
+          <h3>
+            La banda devorada por el cerro Kallami
+          </h3>
+
+          <p class="slide-subtitle">
+            Del silencio al protocolo
+          </p>
+
+          <div class="slide-line"></div>
+
+          <div class="slide-meta">
+
+            <div>
+              <span>ESTUDIANTE</span>
+              <strong>Suxo Mayerli Paola</strong>
+            </div>
+
+            <div>
+              <span>MENCIÓN</span>
+              <strong>Ingeniería de Sistemas</strong>
+            </div>
+
+            <div>
+              <span>CARRERA</span>
+              <strong>Informática · Taller de Proyectos</strong>
+            </div>
+
+            <div>
+              <span>DURACIÓN DEL VIDEO</span>
+              <strong>2:00 min</strong>
+            </div>
+
+          </div>
+
+        </div>
+
+      </article>
+
+
+      <!-- =====================================================
+           DIAPOSITIVA 2
+      ====================================================== -->
+      <article class="web-slide dark-slide">
+
+        <div class="slide-grid">
+
+          <div class="slide-text">
+
+            <div class="slide-eyebrow">
+              01 · RELATO ELEGIDO
+            </div>
+
+            <h3>
+              Una banda de música devorada por el cerro Kallami
+            </h3>
+
+            <p>
+              Un relato oral aymara sobre una banda de músicos que sube
+              al cerro Kallami a ensayar y descubre una entrada de piedra
+              hacia una extraña cueva.
+            </p>
+
+            <div class="quote-card">
+
+              <p>
+                "Ahí van pues a tocar, a ensayar para que afinen su
+                trompeta... de pronto se armó un ventarrón grande,
+                oscuro nomás ha aparecido."
+              </p>
+
+              <small>
+                FUENTE: ALEJANDRO MAMANI · PUCARANI, IKIAKA,
+                COMUNIDAD QHENACO ALTO · JULIO 2006
+              </small>
+
+            </div>
+
+          </div>
+
+
+          <div class="slide-image-area">
+
+            <!-- CAMBIA ESTA RUTA POR TU IMAGEN -->
+            <img
+              src="imagenes/panel.png"
+              alt="Cerro Kallami y músicos"
+            >
+
+            <div class="image-caption">
+              Fotograma / imagen de referencia del relato
+            </div>
+
+          </div>
+
+        </div>
+
+      </article>
+
+
+      <!-- =====================================================
+           DIAPOSITIVA 3
+      ====================================================== -->
+      <article class="web-slide light-slide">
+
+        <div class="slide-eyebrow">
+          02 · ADAPTACIÓN
+        </div>
+
+        <h3>Del relato al sistema</h3>
+
+        <div class="adaptation-grid">
+
+          <div class="adaptation-text">
+
+            <p>
+              El relato original respeta su contexto: no hay tecnología
+              donde no corresponde.
+            </p>
+
+            <p>
+              La reinterpretación modela el sistema completo:
+              quiénes participan, qué información circula y dónde
+              falló el proceso.
+            </p>
+
+            <p>
+              El relato muestra un proceso sin protocolo de autorización:
+              había una necesidad y actores, pero faltaba un paso de
+              solicitud de permiso antes de utilizar el recurso.
+            </p>
+
+          </div>
+
+
+          <div class="system-visual">
+
+            <div class="system-box dark-box">
+              RELATO
+            </div>
+
+            <div class="system-arrow">
+              →
+            </div>
+
+            <div class="system-box purple-box">
+              SISTEMA
+            </div>
+
+            <div class="system-explanation">
+
+              <strong>Corrección del sistema</strong>
+
+              <p>
+                La ofrenda a la Pachamama funciona como una solicitud
+                formal de acceso antes de utilizar el recurso.
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </article>
+
+
+      <!-- =====================================================
+           DIAPOSITIVA 4
+      ====================================================== -->
+      <article class="web-slide light-slide">
+
+        <div class="slide-eyebrow">
+          03 · CAMINO DEL HÉROE
+        </div>
+
+        <h3>Aplicado al relato y su reinterpretación</h3>
+
+        <div class="hero-slide-grid">
+
+          <div class="hero-item">
+            <span>01</span>
+            <strong>Mundo ordinario</strong>
+            <p>La banda vive su rutina de ensayo junto al cerro.</p>
+          </div>
+
+          <div class="hero-item">
+            <span>02</span>
+            <strong>Llamado</strong>
+            <p>Suben a ensayar y afinar sus instrumentos.</p>
+          </div>
+
+          <div class="hero-item">
+            <span>03</span>
+            <strong>Duda</strong>
+            <p>Dudan frente a la formación rocosa.</p>
+          </div>
+
+          <div class="hero-item">
+            <span>04</span>
+            <strong>Mentor / ayuda</strong>
+            <p>El conocimiento heredado del tamborista.</p>
+          </div>
+
+          <div class="hero-item">
+            <span>05</span>
+            <strong>Cruce del umbral</strong>
+            <p>La banda actual cruza después de realizar la ofrenda.</p>
+          </div>
+
+          <div class="hero-item">
+            <span>06</span>
+            <strong>Pruebas</strong>
+            <p>¿Qué sucede cuando falta la autorización?</p>
+          </div>
+
+          <div class="hero-item">
+            <span>07</span>
+            <strong>Gran desafío</strong>
+            <p>La puerta se cierra y el tamborista queda solo.</p>
+          </div>
+
+          <div class="hero-item">
+            <span>08</span>
+            <strong>Recompensa</strong>
+            <p>El protocolo correcto es transmitido.</p>
+          </div>
+
+          <div class="hero-item">
+            <span>09</span>
+            <strong>Regreso</strong>
+            <p>La banda actual regresa completa.</p>
+          </div>
+
+          <div class="hero-item">
+            <span>10</span>
+            <strong>Transformación</strong>
+            <p>De un sistema sin control a uno con autorización.</p>
+          </div>
+
+        </div>
+
+      </article>
+
+
+      <!-- =====================================================
+           DIAPOSITIVA 5
+      ====================================================== -->
+      <article class="web-slide light-slide">
+
+        <div class="slide-eyebrow">
+          04 · ACTORES Y FUNCIÓN
+        </div>
+
+        <h3>¿Quién participa en el sistema?</h3>
+
+        <div class="actors-table">
+
+          <div class="actor-row actor-header">
+            <div>ACTOR</div>
+            <div>FUNCIÓN EN EL SISTEMA</div>
+          </div>
+
+          <div class="actor-row">
+            <div>
+              <strong>Los músicos</strong>
+            </div>
+            <div>
+              Usuarios que necesitan acceder al recurso compartido.
+            </div>
+          </div>
+
+          <div class="actor-row">
+            <div>
+              <strong>Guardianes de la cueva</strong>
+            </div>
+            <div>
+              Habitantes o guardianes que controlan el acceso.
+            </div>
+          </div>
+
+          <div class="actor-row">
+            <div>
+              <strong>La Pachamama / el cerro</strong>
+            </div>
+            <div>
+              Autoridad que otorga o niega el permiso.
+            </div>
+          </div>
+
+          <div class="actor-row">
+            <div>
+              <strong>El tamborista</strong>
+            </div>
+            <div>
+              Testigo del fallo y transmisor de la información.
+            </div>
+          </div>
+
+          <div class="actor-row">
+            <div>
+              <strong>La banda actual</strong>
+            </div>
+            <div>
+              Usuarios que aplican el protocolo corregido.
+            </div>
+          </div>
+
+          <div class="actor-row">
+            <div>
+              <strong>Alejandro Mamani</strong>
+            </div>
+            <div>
+              Narrador y transmisor del conocimiento entre generaciones.
+            </div>
+          </div>
+
+        </div>
+
+      </article>
+
+
+      <!-- =====================================================
+           DIAPOSITIVA 6
+      ====================================================== -->
+      <article class="web-slide light-slide">
+
+        <div class="slide-eyebrow">
+          05 · DIAGRAMA SENCILLO DEL PROCESO
+        </div>
+
+        <h3>¿Cómo funciona el sistema completo?</h3>
+
+        <div class="process-flow">
+
+          <div class="process-box">
+            <span>01</span>
+            <strong>Necesidad</strong>
+          </div>
+
+          <div class="process-arrow">→</div>
+
+          <div class="process-box">
+            <span>02</span>
+            <strong>Actores</strong>
+          </div>
+
+          <div class="process-arrow">→</div>
+
+          <div class="process-box">
+            <span>03</span>
+            <strong>Solicitud</strong>
+          </div>
+
+          <div class="process-arrow">→</div>
+
+          <div class="process-box">
+            <span>04</span>
+            <strong>Decisión</strong>
+          </div>
+
+        </div>
+
+
+        <div class="decision-results">
+
+          <div class="result-card fail">
+
+            <span class="result-label">
+              SIN AUTORIZACIÓN
+            </span>
+
+            <p>
+              Acceso sin permiso
+              → puerta cerrada
+              → pérdida de los músicos.
+            </p>
+
+          </div>
+
+
+          <div class="result-card success">
+
+            <span class="result-label">
+              CON AUTORIZACIÓN
+            </span>
+
+            <p>
+              Ofrenda a la Pachamama
+              → autorización
+              → acceso seguro y regreso.
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="flow-summary">
+          Necesidad → Actores → Solicitud → Decisión → Acción → Resultado
+        </div>
+
+      </article>
+
+
+      <!-- =====================================================
+           DIAPOSITIVA 7
+      ====================================================== -->
+      <article class="web-slide light-slide">
+
+        <div class="slide-eyebrow">
+          06 · ENTRADA → PROCESO → SALIDA
+        </div>
+
+        <h3>
+          Comparación entre el proceso fallido y el corregido
+        </h3>
+
+        <p class="slide-intro">
+          Ingresar sin pedir permiso equivale a intentar acceder
+          a un proceso sin autenticación.
+        </p>
+
+
+        <div class="eps-grid">
+
+          <!-- SIN AUTORIZACIÓN -->
+          <div class="eps-column fail-column">
+
+            <div class="eps-title">
+              SIN AUTORIZACIÓN
+            </div>
+
+            <div class="eps-item">
+              <span>ENTRADA</span>
+              <strong>
+                Tocar sin pedir permiso.
+              </strong>
+            </div>
+
+            <div class="eps-item">
+              <span>PROCESO</span>
+              <strong>
+                Entran a la cueva sin ofrenda.
+              </strong>
+            </div>
+
+            <div class="eps-item">
+              <span>SALIDA</span>
+              <strong>
+                Puerta cerrada: pierden a los músicos.
+              </strong>
+            </div>
+
+          </div>
+
+
+          <!-- CON AUTORIZACIÓN -->
+          <div class="eps-column success-column">
+
+            <div class="eps-title">
+              CON AUTORIZACIÓN
+            </div>
+
+            <div class="eps-item">
+              <span>ENTRADA</span>
+              <strong>
+                Intención de pedir permiso.
+              </strong>
+            </div>
+
+            <div class="eps-item">
+              <span>PROCESO</span>
+              <strong>
+                Ofrenda a la Pachamama con coca y aguayo.
+              </strong>
+            </div>
+
+            <div class="eps-item">
+              <span>SALIDA</span>
+              <strong>
+                Tocan felices y todos regresan.
+              </strong>
+            </div>
+
+          </div>
+
+        </div>
+
+      </article>
+
+
+      <!-- =====================================================
+           DIAPOSITIVA 8
+      ====================================================== -->
+      <article class="web-slide light-slide">
+
+        <div class="slide-eyebrow">
+          07 · PROBLEMA Y PROPUESTA DE MEJORA
+        </div>
+
+        <h3>Del fallo al protocolo</h3>
+
+        <div class="problem-grid">
+
+          <div class="problem-card">
+
+            <span>PROBLEMA</span>
+
+            <p>
+              El sistema original no contaba con un mecanismo de
+              autorización antes de que los actores interactuaran
+              con el recurso, lo que derivó en una falla irreversible.
+            </p>
+
+          </div>
+
+
+          <div class="solution-card">
+
+            <span>PROPUESTA DE MEJORA</span>
+
+            <p>
+              Incorporar solicitud y autorización obligatorias antes
+              del acceso: solicitud → validación → autorización
+              → acceso → uso → registro de salida.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <div class="protocol-title">
+          PROTOCOLO PROPUESTO: AUTORIZACIÓN TRANSPARENTE
+        </div>
+
+
+        <div class="protocol-flow">
+
+          <div>
+            <span>01</span>
+            <strong>Solicitud</strong>
+          </div>
+
+          <i>→</i>
+
+          <div>
+            <span>02</span>
+            <strong>
+              Evaluación y<br>
+              consulta comunitaria
+            </strong>
+          </div>
+
+          <i>→</i>
+
+          <div>
+            <span>03</span>
+            <strong>
+              Acuerdo de<br>
+              beneficios
+            </strong>
+          </div>
+
+          <i>→</i>
+
+          <div>
+            <span>04</span>
+            <strong>
+              Autorización<br>
+              transparente
+            </strong>
+          </div>
+
+        </div>
+
+      </article>
+
+
+      <!-- =====================================================
+           DIAPOSITIVA 9
+      ====================================================== -->
+      <article class="web-slide light-slide">
+
+        <div class="slide-eyebrow">
+          08 · EVIDENCIA DE IA
+        </div>
+
+        <h3>Uso de Inteligencia Artificial</h3>
+
+
+        <div class="tools-grid">
+
+          <div class="tool-card">
+            <span>G</span>
+            <strong>Gemini</strong>
+            <p>
+              Generación de imágenes de las escenas.
+            </p>
+          </div>
+
+          <div class="tool-card">
+            <span>V</span>
+            <strong>Viggle AI</strong>
+            <p>
+              Animación de las escenas a partir de imágenes.
+            </p>
+          </div>
+
+          <div class="tool-card">
+            <span>L</span>
+            <strong>LuvVoice</strong>
+            <p>
+              Generación de la narración de voz.
+            </p>
+          </div>
+
+          <div class="tool-card">
+            <span>C</span>
+            <strong>CapCut</strong>
+            <p>
+              Edición y unión final del video.
+            </p>
+          </div>
+
+        </div>
+
+
+        <div class="ai-problems">
+
+          <div class="ai-error">
+            <span>ERROR O LIMITACIÓN DETECTADA</span>
+
+            <p>
+              Varias herramientas de IA generan clips de solo
+              5 segundos, provocando cortes abruptos entre escenas.
+            </p>
+          </div>
+
+
+          <div class="ai-correction">
+            <span>CORRECCIÓN APLICADA</span>
+
+            <p>
+              Se generaron varias veces las imágenes y animaciones
+              hasta lograr continuidad visual, ajustando el encuadre
+              y los prompts de movimiento en Viggle.
+            </p>
+          </div>
+
+        </div>
+
+
+        <div class="ai-evidence">
+          Evidencia: prompts reales de Gemini y Viggle + resultados iniciales y mejorados.
+        </div>
+
+      </article>
+    </div>
+
+
+    <!-- CONTROLES -->
+    <div class="presentation-controls">
+
+      <button id="prevSlide" class="slide-btn">
+        ← Anterior
+      </button>
+
+      <div class="slide-dots" id="slideDots"></div>
+
+      <button id="nextSlide" class="slide-btn">
+        Siguiente →
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================================================
+     CSS DE LA PRESENTACIÓN
+========================================================= -->
+
+<style>
+
+.web-presentation {
+  width: 100%;
+  max-width: 1200px;
+  margin: 35px auto 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #221530;
+  box-shadow: 0 25px 60px rgba(45, 30, 62, .22);
+}
+
+
+/* BARRA SUPERIOR */
+
+.presentation-top {
+  min-height: 60px;
+  padding: 0 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #2D1E3E;
+  color: white;
+  font-family: Consolas, monospace;
+}
+
+.presentation-label {
+  color: #C9A8E9;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-right: 15px;
+}
+
+#slideTitle {
+  font-size: 12px;
+  color: #F4EEFA;
+}
+
+.slide-counter {
+  font-size: 12px;
+  color: #C9A8E9;
+}
+
+
+/* CONTENEDOR */
+
+.slides-container {
+  position: relative;
+  width: 100%;
+  min-height: 650px;
+  overflow: hidden;
+}
+
+
+/* DIAPOSITIVA */
+
+.web-slide {
+  display: none;
+  position: relative;
+  min-height: 650px;
+  padding: 55px;
+  box-sizing: border-box;
+}
+
+.web-slide.active {
+  display: block;
+  animation: slideIn .55s ease both;
+}
+
+
+/* ANIMACIÓN */
+
+@keyframes slideIn {
+
+  from {
+    opacity: 0;
+    transform: translateX(45px) scale(.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+
+}
+
+
+/* FONDOS */
+
+.dark-slide {
+  background: #221530;
+  color: white;
+}
+
+.light-slide {
+  background: #F4EEFA;
+  color: #2D1E3E;
+}
+
+
+/* TEXTOS */
+
+.slide-eyebrow {
+  font-family: Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #8B5FBF;
+  margin-bottom: 20px;
+}
+
+.dark-slide .slide-eyebrow {
+  color: #C9A8E9;
+}
+
+.web-slide h3 {
+  font-family: Cambria, Georgia, serif;
+  font-size: 34px;
+  line-height: 1.1;
+  margin: 0 0 25px;
+}
+
+.web-slide p {
+  font-family: Calibri, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+
+/* DIAPOSITIVA 1 */
+
+.title-slide {
+  padding-top: 100px;
+}
+
+.title-slide h3 {
+  max-width: 850px;
+  font-size: 48px;
+  margin-bottom: 15px;
+}
+
+.slide-subtitle {
+  color: #C9A8E9;
+  font-family: Cambria, Georgia, serif !important;
+  font-style: italic;
+  font-size: 21px !important;
+}
+
+.slide-line {
+  height: 1px;
+  background: #3B2A52;
+  margin: 45px 0 30px;
+}
+
+.slide-meta {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+.slide-meta span,
+.credits span {
+  display: block;
+  color: #8C7A9E;
+  font-family: Consolas, monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+  margin-bottom: 7px;
+}
+
+.slide-meta strong,
+.credits strong {
+  display: block;
+  color: white;
+  font-family: Calibri, Arial, sans-serif;
+  font-size: 13px;
+}
+
+
+/* DIAPOSITIVA 2 */
+
+.slide-grid {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 45px;
+  align-items: center;
+}
+
+.slide-text h3 {
+  max-width: 650px;
+}
+
+.quote-card {
+  margin-top: 30px;
+  padding: 25px;
+  border-radius: 12px;
+  background: #3B2A52;
+  border: 1px solid #8B5FBF;
+}
+
+.quote-card p {
+  color: #F4EEFA;
+  font-family: Cambria, Georgia, serif;
+  font-style: italic;
+}
+
+.quote-card small {
+  color: #C9A8E9;
+  font-family: Consolas, monospace;
+  font-size: 8px;
+}
+
+.slide-image-area {
+  height: 460px;
+  border-radius: 14px;
+  overflow: hidden;
+  position: relative;
+  background: #3B2A52;
+  border: 1px dashed #C9A8E9;
+}
+
+.slide-image-area img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .8s ease;
+}
+
+.slide-image-area:hover img {
+  transform: scale(1.05);
+}
+
+.image-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 13px;
+  background: rgba(34, 21, 48, .82);
+  color: white;
+  font-family: Consolas, monospace;
+  font-size: 9px;
+  text-align: center;
+}
+
+
+/* DIAPOSITIVA 3 */
+
+.adaptation-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  margin-top: 40px;
+}
+
+.adaptation-text {
+  padding-right: 20px;
+}
+
+.system-visual {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 15px;
+  align-items: center;
+}
+
+.system-box {
+  min-height: 90px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 12px;
+  color: white;
+  font-family: Consolas, monospace;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.dark-box {
+  background: #2D1E3E;
+}
+
+.purple-box {
+  background: #5B3FA0;
+}
+
+.system-arrow {
+  color: #8B5FBF;
+  font-size: 30px;
+}
+
+.system-explanation {
+  grid-column: 1 / -1;
+  padding: 25px;
+  background: white;
+  border: 1px solid #E9DFF3;
+  border-radius: 12px;
+}
+
+.system-explanation strong {
+  font-family: Consolas, monospace;
+  color: #5B3FA0;
+  font-size: 11px;
+}
+
+
+/* DIAPOSITIVA 4 */
+
+.hero-slide-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-top: 35px;
+}
+
+.hero-item {
+  min-height: 190px;
+  padding: 17px;
+  background: white;
+  border: 1px solid #E9DFF3;
+  border-radius: 10px;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.hero-item:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 25px rgba(45, 30, 62, .12);
+}
+
+.hero-item span {
+  color: #8B5FBF;
+  font-family: Consolas, monospace;
+  font-size: 11px;
+}
+
+.hero-item strong {
+  display: block;
+  margin-top: 12px;
+  font-family: Cambria, Georgia, serif;
+  font-size: 14px;
+}
+
+.hero-item p {
+  font-size: 11px;
+  margin-top: 12px;
+}
+
+
+/* DIAPOSITIVA 5 */
+
+.actors-table {
+  margin-top: 30px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #E9DFF3;
+}
+
+.actor-row {
+  display: grid;
+  grid-template-columns: 30% 70%;
+  min-height: 60px;
+}
+
+.actor-row > div {
+  padding: 13px 18px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #E9DFF3;
+  font-size: 12px;
+}
+
+.actor-row:not(.actor-header):nth-child(even) {
+  background: #E7E1F5;
+}
+
+.actor-header {
+  background: #5B3FA0;
+  color: white;
+  font-family: Consolas, monospace;
+  font-size: 11px;
+}
+
+.actor-header > div {
+  border-color: #5B3FA0;
+}
+
+.actor-row strong {
+  font-family: Cambria, Georgia, serif;
+}
+
+
+/* DIAPOSITIVA 6 */
+
+.process-flow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin: 60px 0 50px;
+}
+
+.process-box {
+  width: 190px;
+  height: 85px;
+  background: white;
+  border: 1px solid #8B5FBF;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.process-box span {
+  font-family: Consolas, monospace;
+  color: #8B5FBF;
+  font-size: 10px;
+}
+
+.process-box strong {
+  font-family: Cambria, Georgia, serif;
+  margin-top: 7px;
+}
+
+.process-arrow {
+  color: #8C7A9E;
+  font-size: 25px;
+}
+
+.decision-results {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.result-card {
+  padding: 25px;
+  border-radius: 12px;
+}
+
+.result-card.fail {
+  background: #F5E3EE;
+  border: 1px solid #9C3D6B;
+}
+
+.result-card.success {
+  background: #E7E1F5;
+  border: 1px solid #5B3FA0;
+}
+
+.result-label {
+  font-family: Consolas, monospace;
+  font-size: 10px;
+}
+
+.result-card.fail .result-label {
+  color: #9C3D6B;
+}
+
+.result-card.success .result-label {
+  color: #5B3FA0;
+}
+
+.flow-summary {
+  margin-top: 40px;
+  text-align: center;
+  font-family: Consolas, monospace;
+  color: #8C7A9E;
+  font-size: 11px;
+}
+
+
+/* DIAPOSITIVA 7 */
+
+.slide-intro {
+  font-style: italic;
+  color: #5C564A;
+}
+
+.eps-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  margin-top: 35px;
+}
+
+.eps-column {
+  padding: 20px;
+  border-radius: 14px;
+}
+
+.fail-column {
+  background: #F5E3EE;
+  border: 1px solid #9C3D6B;
+}
+
+.success-column {
+  background: #E7E1F5;
+  border: 1px solid #5B3FA0;
+}
+
+.eps-title {
+  font-family: Consolas, monospace;
+  font-size: 11px;
+  margin-bottom: 15px;
+}
+
+.fail-column .eps-title {
+  color: #9C3D6B;
+}
+
+.success-column .eps-title {
+  color: #5B3FA0;
+}
+
+.eps-item {
+  background: white;
+  margin-top: 12px;
+  padding: 16px;
+  border-radius: 9px;
+}
+
+.eps-item span {
+  display: block;
+  font-family: Consolas, monospace;
+  font-size: 9px;
+  margin-bottom: 7px;
+}
+
+.eps-item strong {
+  font-size: 12px;
+}
+
+
+/* DIAPOSITIVA 8 */
+
+.problem-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.problem-card,
+.solution-card {
+  padding: 25px;
+  border-radius: 12px;
+  background: white;
+}
+
+.problem-card {
+  border: 1px solid #9C3D6B;
+}
+
+.solution-card {
+  border: 1px solid #5B3FA0;
+}
+
+.problem-card > span {
+  color: #9C3D6B;
+}
+
+.solution-card > span {
+  color: #5B3FA0;
+}
+
+.problem-card > span,
+.solution-card > span,
+.protocol-title {
+  font-family: Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.protocol-title {
+  margin: 35px 0 20px;
+  color: #5B3FA0;
+}
+
+.protocol-flow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+.protocol-flow > div {
+  flex: 1;
+  min-height: 90px;
+  background: #E7E1F5;
+  border: 1px solid #5B3FA0;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.protocol-flow span {
+  color: #8B5FBF;
+  font-family: Consolas, monospace;
+  font-size: 10px;
+  margin-bottom: 7px;
+}
+
+.protocol-flow strong {
+  font-size: 11px;
+}
+
+.protocol-flow i {
+  color: #5B3FA0;
+  font-size: 20px;
+}
+
+
+/* DIAPOSITIVA 9 */
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.tool-card {
+  padding: 20px;
+  background: white;
+  border: 1px solid #E9DFF3;
+  border-radius: 12px;
+}
+
+.tool-card > span {
+  display: flex;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: #8B5FBF;
+  color: white;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.tool-card strong {
+  font-family: Cambria, Georgia, serif;
+  font-size: 15px;
+}
+
+.tool-card p {
+  font-size: 11px;
+}
+
+.ai-problems {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  margin-top: 25px;
+}
+
+.ai-error,
+.ai-correction {
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.ai-error {
+  background: #F5E3EE;
+  border: 1px solid #9C3D6B;
+}
+
+.ai-correction {
+  background: #E7E1F5;
+  border: 1px solid #5B3FA0;
+}
+
+.ai-error span {
+  color: #9C3D6B;
+}
+
+.ai-correction span {
+  color: #5B3FA0;
+}
+
+.ai-error span,
+.ai-correction span {
+  font-family: Consolas, monospace;
+  font-size: 9px;
+}
+
+.ai-evidence {
+  margin-top: 20px;
+  padding: 15px;
+  border: 1px dashed #8C7A9E;
+  text-align: center;
+  font-size: 11px;
+  font-style: italic;
+  color: #8C7A9E;
+}
+
+
+/* DIAPOSITIVA 10 */
+
+.closing-text {
+  max-width: 800px;
+  color: #C9A8E9;
+  font-size: 16px !important;
+}
+
+.url-box {
+  margin-top: 35px;
+  padding: 20px;
+  border: 1px dashed #C9A8E9;
+  border-radius: 10px;
+}
+
+.url-box span {
+  color: #8C7A9E;
+  font-family: Consolas, monospace;
+  font-size: 10px;
+}
+
+.url-box strong {
+  margin-left: 30px;
+  color: white;
+  font-size: 12px;
+}
+
+.credits {
+  margin-top: 35px;
+  border-top: 1px solid #3B2A52;
+  padding-top: 25px;
+}
+
+.credits > div {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  margin-bottom: 12px;
+}
+
+
+/* CONTROLES */
+
+.presentation-controls {
+  min-height: 70px;
+  padding: 0 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: #2D1E3E;
+}
+
+.slide-btn {
+  border: 1px solid #8B5FBF;
+  background: transparent;
+  color: #F4EEFA;
+  border-radius: 8px;
+  padding: 10px 18px;
+  cursor: pointer;
+  font-family: Consolas, monospace;
+  font-size: 11px;
+  transition: all .2s ease;
+}
+
+.slide-btn:hover {
+  background: #8B5FBF;
+  transform: translateY(-2px);
+}
+
+.slide-dots {
+  display: flex;
+  gap: 7px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.slide-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #8C7A9E;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: all .25s ease;
+}
+
+.slide-dot.active {
+  width: 25px;
+  border-radius: 8px;
+  background: #C9A8E9;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+
+  .web-slide {
+    padding: 35px;
+  }
+
+  .slide-grid,
+  .adaptation-grid,
+  .problem-grid,
+  .eps-grid,
+  .ai-problems {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-slide-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .slide-meta {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tools-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .process-flow {
+    flex-wrap: wrap;
+  }
+
+  .protocol-flow {
+    flex-direction: column;
+  }
+
+  .protocol-flow > div {
+    width: 100%;
+  }
+
+  .protocol-flow i {
+    transform: rotate(90deg);
+  }
+
+}
+
+
+@media (max-width: 600px) {
+
+  .presentation-top {
+    padding: 15px;
+  }
+
+  #slideTitle {
+    display: none;
+  }
+
+  .web-slide {
+    min-height: 750px;
+    padding: 25px;
+  }
+
+  .title-slide {
+    padding-top: 60px;
+  }
+
+  .title-slide h3 {
+    font-size: 35px;
+  }
+
+  .slide-meta,
+  .hero-slide-grid,
+  .tools-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .actor-row {
+    grid-template-columns: 1fr;
+  }
+
+  .slide-image-area {
+    height: 300px;
+  }
+
+  .decision-results {
+    grid-template-columns: 1fr;
+  }
+
+  .credits > div {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+
+}
+
+</style>
+
+
+<!-- =========================================================
+     JAVASCRIPT DE LA PRESENTACIÓN
+========================================================= -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const slides = document.querySelectorAll(".web-slide");
+
+  const prevButton = document.getElementById("prevSlide");
+
+  const nextButton = document.getElementById("nextSlide");
+
+  const currentSlide = document.getElementById("currentSlide");
+
+  const slideTitle = document.getElementById("slideTitle");
+
+  const slideDots = document.getElementById("slideDots");
+
+
+  let current = 0;
+
+
+  const titles = [
+
+    "Desafío 1 · Del relato a una experiencia audiovisual y digital",
+
+    "01 · Relato elegido",
+
+    "02 · Adaptación",
+
+    "03 · Camino del héroe",
+
+    "04 · Actores y función",
+
+    "05 · Diagrama sencillo del proceso",
+
+    "06 · Entrada → Proceso → Salida",
+
+    "07 · Problema y propuesta de mejora",
+
+    "08 · Evidencia de IA",
+
+    "09–10 · Página web y enlace público"
+
+  ];
+
+
+  /* CREAR PUNTOS */
+
+  slides.forEach(function (slide, index) {
+
+    const dot = document.createElement("button");
+
+    dot.className = "slide-dot";
+
+    dot.setAttribute("aria-label", "Ir a diapositiva " + (index + 1));
+
+    dot.addEventListener("click", function () {
+
+      showSlide(index);
+
+    });
+
+    slideDots.appendChild(dot);
+
+  });
+
+
+  const dots = document.querySelectorAll(".slide-dot");
+
+
+  /* MOSTRAR DIAPOSITIVA */
+
+  function showSlide(index) {
+
+    if (index < 0) {
+      index = slides.length - 1;
+    }
+
+    if (index >= slides.length) {
+      index = 0;
+    }
+
+    slides.forEach(function (slide) {
+
+      slide.classList.remove("active");
+
+    });
+
+
+    dots.forEach(function (dot) {
+
+      dot.classList.remove("active");
+
+    });
+
+
+    slides[index].classList.add("active");
+
+    dots[index].classList.add("active");
+
+
+    currentSlide.textContent =
+      String(index + 1).padStart(2, "0");
+
+    slideTitle.textContent = titles[index];
+
+
+    current = index;
+
+  }
+
+
+  /* ANTERIOR */
+
+  prevButton.addEventListener("click", function () {
+
+    showSlide(current - 1);
+
+  });
+
+
+  /* SIGUIENTE */
+
+  nextButton.addEventListener("click", function () {
+
+    showSlide(current + 1);
+
+  });
+
+
+  /* TECLADO */
+
+  document.addEventListener("keydown", function (event) {
+
+    if (event.key === "ArrowRight") {
+
+      showSlide(current + 1);
+
+    }
+
+    if (event.key === "ArrowLeft") {
+
+      showSlide(current - 1);
+
+    }
+
+  });
+
+
+  /* INICIAR */
+
+  showSlide(0);
+
+});
+
+</script>
+  <!-- 10. Enlace público -->
+  
+
+  <section id="conclusiones">
+    <div class="kicker">Conclusiones</div>
+    <h2>Lo aprendido</h2>
+    <div class="card">
+      <p style="color:#5C564A; font-style:italic;">Reinterpretar un relato oral desde la Ingeniería de Sistemas me ayudó a ver que el conocimiento ancestral —como pedir permiso a la Pachamama antes de actuar— ya contenía, sin llamarlo así, la misma l
+        ógica de autorización y control de acceso que hoy aplicamos en la tecnología.</p>
+    </div>
+  </section>
+
+</div>
+</div>
+
+<!-- ================= FOOTER / CRÉDITOS ================= -->
+<footer id="creditos">
+  <div class="wrap">
+    <h2>Créditos</h2>
+    <div class="credit-line"><b>Relato:</b> "Una banda de música devorada por el cerro Kallami"</div>
+    <div class="credit-line"><b>Narrador original:</b> Alejandro Mamani, 28 años — Pucarani, Ikiaka, Comunidad Qhenaco Alto, julio de 2006</div>
+    <div class="credit-line"><b>Estudiante:</b> Mayerli Paola Suxo Quispe — Mención: Ingeniería de Sistemas</div>
+    <div class="credit-line"><b>Herramientas de IA:</b> Gemini (imágenes) · Viggle AI (animación) · LuvVoice (narración) · CapCut (edición)</div>
+    <div class="fine">Página construida para el Desafío 1 · Taller de Proyectos · Carrera de Informática</div>
+  </div>
+</footer>
+
+</body>
+</html>
